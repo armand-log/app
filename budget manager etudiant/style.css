@@ -1,0 +1,295 @@
+/* ----- RESET ----- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* ----- GLOBAL ----- */
+body {
+    background: #f5f6fa;
+    color: #2c3e50;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+/* ----- HEADER ----- */
+header {
+    background: #34495e;
+    color: white;
+    padding: 15px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    font-size: 22px;
+}
+
+header button {
+    background: #1abc9c;
+    padding: 10px 15px;
+    border-radius: 6px;
+    border: none;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+header button:hover {
+    background: #16a085;
+}
+
+/* Bouton menu mobile */
+#menuToggle {
+    display: none;
+    font-size: 26px;
+    background: #1abc9c;
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: none;
+    color: white;
+}
+
+/* ----- LAYOUT ----- */
+main {
+    display: flex;
+    flex: 1;
+}
+
+/* ----- SIDEBAR ----- */
+aside {
+    width: 260px;
+    background: #ecf0f1;
+    padding: 15px;
+    border-right: 2px solid #dcdde1;
+    overflow-y: auto;
+    transition: left 0.3s ease;
+}
+
+aside.open {
+    left: 0;
+}
+
+#projectList button {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 8px;
+    border: none;
+    background: #bdc3c7;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+#projectList button:hover {
+    background: #95a5a6;
+}
+
+/* ----- SECTIONS ----- */
+.section {
+    background: white;
+    margin: 15px;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.addBtn {
+    margin-top: 10px;
+    background: #3498db;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    color: white;
+    cursor: pointer;
+}
+
+.addBtn:hover {
+    background: #2980b9;
+}
+
+/* ----- LISTES ----- */
+ul {
+    list-style: none;
+}
+
+li {
+    background: #ecf0f1;
+    margin-bottom: 8px;
+    padding: 8px;
+    border-radius: 6px;
+}
+
+/* ----- MINI GRAPHIQUE ----- */
+.bars {
+    margin-top: 15px;
+    display: flex;
+    gap: 10px;
+}
+
+.bar {
+    height: 14px;
+    border-radius: 7px;
+    transition: width 0.3s ease;
+}
+
+.bar.dep {
+    background: #e74c3c;
+}
+
+.bar.rev {
+    background: #2ecc71;
+}
+
+/* Résumé dynamique */
+#summaryBox {
+    border-left: 6px solid #22a6b3;
+}
+
+/* ----- MODE SOMBRE ----- */
+body.dark {
+    background: #1e272e;
+    color: #f5f6fa;
+}
+
+body.dark header {
+    background: #0f1418;
+}
+
+body.dark aside {
+    background: #2f3640;
+    border-right: 2px solid #3d3d3d;
+}
+
+body.dark .section {
+    background: #2d3436;
+    color: #f5f6fa;
+}
+
+body.dark li {
+    background: #3b3b3b;
+}
+
+/* ----- POPUP CATÉGORIES ----- */
+.popup {
+    position: fixed;
+    top: 0; 
+    left: 0;
+    width: 100%; 
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+}
+
+.popup.hidden {
+    display: none;
+}
+
+.popup-content {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    width: 350px;
+}
+
+body.dark .popup-content {
+    background: #2d3436;
+    color: white;
+}
+
+/* Transition douce */
+body, header, aside, .section, li {
+    transition: background 0.3s, color 0.3s;
+}
+
+/* ----- ANIMATIONS ----- */
+
+/* Fade-in + slide-up */
+.fade-in {
+    opacity: 0;
+    transform: translateY(10px);
+    animation: fadeInUp 0.4s ease forwards;
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Animation des lignes */
+li {
+    animation: fadeInUp 0.3s ease;
+}
+
+/* Animation du camembert */
+canvas {
+    animation: fadeInUp 0.5s ease;
+}
+
+/* ----- RESPONSIVE (MOBILE) ----- */
+@media (max-width: 900px) {
+
+    #menuToggle {
+        display: block;
+    }
+
+    main {
+        flex-direction: column;
+    }
+
+    aside {
+        position: fixed;
+        top: 0;
+        left: -260px;
+        height: 100%;
+        z-index: 900;
+    }
+
+    aside.open {
+        left: 0;
+    }
+
+    header {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+
+    header div {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
+    }
+
+    #projectView {
+        padding: 10px;
+    }
+
+    .section {
+        margin-top: 15px;
+    }
+
+    .bars {
+        flex-direction: column;
+        height: auto;
+    }
+
+    .bar {
+        width: 100% !important;
+        height: 18px;
+    }
+
+    canvas {
+        max-width: 100%;
+        margin: auto;
+    }
+}

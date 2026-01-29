@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Budget Manager</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+
+<body>
+
+<header>
+    <button id="menuToggle" class="mobile-only">☰</button>
+    <h1>Budget Manager</h1>
+    <div>
+        <button id="themeToggle">🌙</button>
+        <button id="dashboardBtn">Dashboard</button>
+        <button id="newProjectBtn">Nouveau projet</button>
+        <button id="deleteProjectBtn">🗑️ Supprimer projet</button>
+        <button id="manageCategoriesBtn">Catégories</button>
+        <button id="exportPDF">PDF</button>
+        <button id="exportExcel">Excel</button>
+        <button id="saveBackupBtn">Sauvegarder</button>
+        <button id="loadBackupBtn">Charger</button>
+        <button id="exportZipBtn">ZIP</button>
+    </div>
+</header>
+
+<main>
+    <aside id="projectList"></aside>
+
+    <section id="projectView">
+
+        <h2 id="projectName"></h2>
+
+        <div class="section">
+            <h3>Dépenses</h3>
+            <ul id="listeDepenses"></ul>
+            <button class="addBtn" onclick="addDepense()">Ajouter une dépense</button>
+        </div>
+
+        <div class="section">
+            <h3>Revenus</h3>
+            <ul id="listeRevenus"></ul>
+            <button class="addBtn" onclick="addRevenu()">Ajouter un revenu</button>
+        </div>
+
+        <div class="section" id="summaryBox">
+            <h3>Résumé</h3>
+            <p>Total dépenses : <span id="totalDepenses">0 €</span></p>
+            <p>Total revenus : <span id="totalRevenus">0 €</span></p>
+            <p>Reste : <span id="reste">0 €</span></p>
+
+            <div class="bars">
+                <div class="bar dep" id="barDepenses"></div>
+                <div class="bar rev" id="barRevenus"></div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>Graphique par catégories</h3>
+            <canvas id="pieChart" width="300" height="300"></canvas>
+        </div>
+
+    </section>
+</main>
+
+<!-- 🔵 POPUP CATÉGORIES -->
+<div id="categoryPopup" class="popup hidden">
+    <div class="popup-content">
+        <h3>Catégories personnalisées</h3>
+
+        <ul id="categoryList"></ul>
+
+        <button onclick="ajouterCategorie()">Ajouter une catégorie</button>
+        <button onclick="fermerPopup()">Fermer</button>
+    </div>
+</div>
+
+<!-- Scripts -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="app.js"></script>
+<script>
+if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("service-worker.js");
+}
+</script>
+</body>
+</html>

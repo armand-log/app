@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body>
+
+<header>
+    <h1>Dashboard Multi‑Projets</h1>
+    <button onclick="retour()">Retour</button>
+</header>
+
+<main>
+
+    <section class="card">
+        <h2>Total cumulé</h2>
+        <p>Dépenses : <span id="totalDepensesGlobal">0 €</span></p>
+        <p>Revenus : <span id="totalRevenusGlobal">0 €</span></p>
+        <p>Reste : <span id="resteGlobal">0 €</span></p>
+    </section>
+
+    <section class="card">
+        <h2>Classement des projets</h2>
+        <ul id="classement"></ul>
+    </section>
+
+    <section class="card">
+        <h2>Graphique global</h2>
+        <canvas id="globalChart" width="350" height="350"></canvas>
+    </section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="dashboard.js"></script>
+
+</body>
+</html>
